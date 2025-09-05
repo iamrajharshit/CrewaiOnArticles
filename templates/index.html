@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Article Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> AI Article Generator</h1>
+            <p>Powered by CrewAI and Google Gemini</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Topic Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="topic-input">Enter your article topic:</label>
+                    <input 
+                        type="text" 
+                        id="topic-input" 
+                        placeholder="e.g., Artificial Intelligence, Climate Change, Space Exploration..."
+                        maxlength="200"
+                    >
+                    <button id="generate-btn" class="generate-btn">
+                        <i class="fas fa-magic"></i>
+                        Generate Article
+                    </button>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress-section" class="progress-section hidden">
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <h3>Generating Article...</h3>
+                        <p id="progress-topic"></p>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="step" id="step-planning">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Planning Content</span>
+                        </div>
+                        <div class="step" id="step-writing">
+                            <i class="fas fa-pen"></i>
+                            <span>Writing Article</span>
+                        </div>
+                        <div class="step" id="step-editing">
+                            <i class="fas fa-edit"></i>
+                            <span>Editing & Polishing</span>
+                        </div>
+                    </div>
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Article Display Section -->
+            <section id="article-section" class="article-section hidden">
+                <div class="article-header">
+                    <h2>Generated Article</h2>
+                    <div class="article-meta">
+                        <span id="article-topic"></span>
+                        <span id="article-date"></span>
+                    </div>
+                </div>
+                <div id="article-content" class="article-content"></div>
+                <div class="article-actions">
+                    <button id="copy-btn" class="action-btn">
+                        <i class="fas fa-copy"></i>
+                        Copy Article
+                    </button>
+                    <button id="download-btn" class="action-btn">
+                        <i class="fas fa-download"></i>
+                        Download Markdown
+                    </button>
+                </div>
+            </section>
+
+            <!-- Previous Articles Section -->
+            <section class="history-section">
+                <h3>Previous Articles</h3>
+                <div id="articles-list" class="articles-list">
+                    <!-- Articles will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Error Display -->
+            <div id="error-message" class="error-message hidden">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="error-text"></span>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 AI Article Generator. Built with CrewAI, Gemini, and Flask.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
